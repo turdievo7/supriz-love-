@@ -1,0 +1,1990 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сюрприз — Секретное письмо ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#FDFBF7',
+                            100: '#FAF6F0',
+                            200: '#F5EFE6',
+                            300: '#E8DEC8',
+                            400: '#D5C6AE',
+                        },
+                        burgundy: {
+                            950: '#2A050E',
+                            900: '#3A0814',
+                            800: '#5E1224',
+                            700: '#76182F',
+                            600: '#8F213B',
+                            400: '#B55D71',
+                        },
+                        ink: {
+                            900: '#3D151E',
+                            700: '#6E5056',
+                            500: '#8E7378',
+                        }
+                    },
+                    animation: {
+                        'pop-in': 'popIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'shake-gentle': 'shakeGentle 0.45s cubic-bezier(.36,.07,.19,.97) both',
+                        'float-slow': 'floatSlow 3.8s ease-in-out infinite',
+                        'paragraph-rise': 'paragraphRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
+                    },
+                    keyframes: {
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'translateY(14px) scale(0.97)' },
+                            '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+                        },
+                        shakeGentle: {
+                            '10%, 90%': { transform: 'translate3d(-3px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(5px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(6px, 0, 0)' }
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-7px)' },
+                        },
+                        paragraphRise: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Full-screen Deep Burgundy Background outside cards with subtle ornamental pattern */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100%;
+            background-color: #2B040E;
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(122, 22, 46, 0.36) 0%, transparent 62%),
+                radial-gradient(circle at 85% 90%, rgba(92, 14, 33, 0.32) 0%, transparent 55%),
+                url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23E8C4A2' stroke-opacity='0.08' stroke-width='1.2'%3E%3C!-- Heart --%3E%3Cpath d='M42 46 C42 41, 35 38, 32 43 C29 38, 22 41, 22 46 C22 52, 32 58, 32 58 C32 58, 42 52, 42 46 Z'/%3E%3C!-- Bow / Ribbon --%3E%3Cpath d='M138 38 C132 32, 126 38, 138 43 C150 38, 144 32, 138 38 Z M138 43 L133 52 M138 43 L143 52'/%3E%3C!-- Small Flower --%3E%3Ccircle cx='135' cy='135' r='3'/%3E%3Ccircle cx='135' cy='128' r='3.5'/%3E%3Ccircle cx='142' cy='135' r='3.5'/%3E%3Ccircle cx='135' cy='142' r='3.5'/%3E%3Ccircle cx='128' cy='135' r='3.5'/%3E%3C!-- Sprig --%3E%3Cpath d='M36 142 Q44 130 52 122 M42 134 L36 130 M46 128 L52 131'/%3E%3C!-- Tiny Dot --%3E%3Ccircle cx='90' cy='90' r='1.5' fill='%23E8C4A2' fill-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+            color: #FAF6F0;
+            overflow-x: hidden;
+        }
+
+        /* Burgundy Rounded Frame & Backing around Cards (replaces white scalloped lace border) */
+        .scalloped-card {
+            position: relative;
+            background: linear-gradient(145deg, #6E162B 0%, #4A0B1A 52%, #360611 100%);
+            border-radius: 26px;
+            padding: 7px;
+            border: 2px solid #8F213B;
+            box-shadow:
+                0 18px 38px -10px rgba(58, 8, 20, 0.34),
+                0 0 0 4px rgba(94, 18, 36, 0.14),
+                inset 0 1px 1px rgba(255, 220, 228, 0.25);
+        }
+
+        /* Inner Warm Cream Card Surface with Subtle Burgundy Contour */
+        .scalloped-inner {
+            background-color: #FAF6F0;
+            border: 1.5px solid rgba(116, 24, 46, 0.32);
+            border-radius: 20px;
+            box-shadow: inset 0 2px 8px rgba(58, 8, 20, 0.05);
+        }
+
+        /* Rich 3D Burgundy Pill Button (matching screenshots) */
+        .btn-burgundy-3d {
+            background: linear-gradient(180deg, #74182E 0%, #581021 55%, #3B0814 100%);
+            color: #FAF6F0;
+            box-shadow:
+                0 10px 22px -6px rgba(58, 8, 20, 0.48),
+                inset 0 1.5px 1px rgba(255, 225, 230, 0.28),
+                inset 0 -2px 3px rgba(25, 2, 8, 0.55);
+            transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+        .btn-burgundy-3d:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+            box-shadow:
+                0 14px 26px -6px rgba(58, 8, 20, 0.55),
+                inset 0 1.5px 1px rgba(255, 225, 230, 0.35),
+                inset 0 -2px 3px rgba(25, 2, 8, 0.55);
+        }
+        .btn-burgundy-3d:active {
+            transform: translateY(1px) scale(0.99);
+        }
+
+        /* Dashed Pill Chips (matching screenshot 1 & 4) */
+        .chip-pill {
+            background-color: #FAF6F0;
+            border: 1px solid #DFD2C0;
+            border-radius: 9999px;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        .chip-pill::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border: 1px dashed #E2D5C3;
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+        .chip-pill:hover {
+            border-color: #8F213B;
+            background-color: #F6EFE5;
+        }
+        .chip-pill.active {
+            background: linear-gradient(180deg, #4B0C1B 0%, #2D050E 100%);
+            color: #FAF6F0;
+            border-color: #3A0814;
+            box-shadow: 0 4px 12px rgba(58, 8, 20, 0.25);
+        }
+        .chip-pill.active::after {
+            border-color: rgba(250, 246, 240, 0.28);
+        }
+
+        /* Cream Inputs */
+        .cream-input {
+            background-color: #FAF6F0;
+            border: 1px solid #DED1BE;
+            border-radius: 14px;
+            color: #3D151E;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+        }
+        .cream-input::placeholder {
+            color: #A89396;
+        }
+        .cream-input:focus {
+            outline: none;
+            background-color: #FFFFFF;
+            border-color: #6B162B;
+            box-shadow: 0 0 0 3px rgba(94, 18, 36, 0.10);
+        }
+
+        /* Velvet Dark Burgundy Final Card (matching screenshot 4 preview block) */
+        .velvet-burgundy-panel {
+            background:
+                radial-gradient(circle at 25% 20%, rgba(128, 24, 48, 0.65) 0%, transparent 55%),
+                radial-gradient(circle at 80% 85%, rgba(110, 18, 40, 0.5) 0%, transparent 60%),
+                linear-gradient(145deg, #3D0814 0%, #26030B 50%, #360611 100%);
+            box-shadow:
+                0 18px 36px -10px rgba(42, 5, 14, 0.45),
+                inset 0 1px 0 rgba(255, 220, 225, 0.14);
+        }
+
+        /* Grand Extended Letter Card Styling */
+        .grand-letter-card {
+            background:
+                radial-gradient(circle at top right, rgba(143, 33, 59, 0.06), transparent 48%),
+                radial-gradient(circle at bottom left, rgba(110, 20, 42, 0.05), transparent 52%),
+                #FAF6F0;
+            border: 1.5px solid rgba(116, 24, 46, 0.36);
+            border-radius: 22px;
+            box-shadow:
+                inset 0 0 0 6px rgba(245, 239, 230, 0.72),
+                inset 0 0 0 7.5px rgba(116, 24, 46, 0.18),
+                inset 0 2px 12px rgba(58, 8, 20, 0.06);
+        }
+
+        /* Make the recipient's personal letter text clearly readable in black. */
+        #recLetterMessageBody,
+        #recLetterMessageBody *,
+        .grand-letter-card #recLetterGreetingName {
+            color: #000000 !important;
+            opacity: 1 !important;
+        }
+
+        .letter-paragraph-item {
+            opacity: 0;
+            animation: paragraphRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* ============================================================== */
+        /* 3D BURGUNDY VELVET ENVELOPE WITH WAX HEART SEAL (STAGE 3)      */
+        /* ============================================================== */
+        .envelope-stage-3d {
+            perspective: 1300px;
+            width: 100%;
+            max-width: 370px;
+            height: 245px;
+            margin: 0 auto;
+            cursor: pointer;
+            transform-style: preserve-3d;
+        }
+        .envelope-body-3d {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            background: linear-gradient(155deg, #4E0D1D 0%, #2F050F 100%);
+            box-shadow:
+                0 22px 45px -12px rgba(42, 5, 14, 0.48),
+                0 0 0 1px rgba(213, 198, 174, 0.35);
+            transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .envelope-stage-3d:hover .envelope-body-3d {
+            transform: translateY(-5px) rotateX(5deg);
+        }
+
+        /* Sliding vintage letter inside envelope */
+        .envelope-sliding-letter {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            bottom: 12px;
+            height: 82%;
+            background-color: #FAF6F0;
+            border: 1.5px dashed #DECBB7;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            z-index: 2;
+            box-shadow: 0 6px 18px rgba(42, 5, 14, 0.25);
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s;
+        }
+
+        /* Side & Bottom Flaps */
+        .env-flap-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #651327 0%, #480B1A 100%);
+            clip-path: polygon(0 0, 53% 52%, 0 100%);
+            border-radius: 16px 0 0 16px;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .env-flap-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #651327 0%, #480B1A 100%);
+            clip-path: polygon(100% 0, 47% 52%, 100% 100%);
+            border-radius: 0 16px 16px 0;
+            z-index: 3;
+            pointer-events: none;
+        }
+        .env-flap-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #4B0C1B 0%, #73172E 100%);
+            clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+            border-radius: 0 0 16px 16px;
+            z-index: 4;
+            filter: drop-shadow(0 -3px 7px rgba(20, 2, 6, 0.35));
+            pointer-events: none;
+        }
+        .env-flap-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(180deg, #7D1A33 0%, #581021 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-radius: 16px 16px 0 0;
+            transform-origin: top center;
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.15s linear 0.3s;
+            z-index: 5;
+            filter: drop-shadow(0 6px 12px rgba(20, 2, 6, 0.38));
+        }
+
+        /* Wax Seal with Heart */
+        .wax-heart-seal {
+            position: absolute;
+            top: 49%;
+            left: 50%;
+            transform: translate(-50%, -44%) translateZ(20px);
+            width: 64px;
+            height: 64px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 32% 28%, #A62644 0%, #6E142A 65%, #460918 100%);
+            box-shadow:
+                0 8px 18px rgba(20, 2, 6, 0.55),
+                inset 0 2px 3px rgba(255, 210, 218, 0.35),
+                inset 0 -3px 5px rgba(25, 2, 8, 0.65);
+            border: 2px solid rgba(232, 216, 195, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 6;
+            transition: transform 0.4s ease, opacity 0.3s ease;
+        }
+        .wax-heart-seal-ring {
+            width: 46px;
+            height: 46px;
+            border-radius: 9999px;
+            border: 1.5px dashed rgba(245, 239, 230, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FAF6F0;
+            font-size: 19px;
+        }
+
+        /* Opened Envelope State */
+        .envelope-body-3d.is-open .env-flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-body-3d.is-open .wax-heart-seal {
+            opacity: 0;
+            transform: translate(-50%, -44%) scale(1.3);
+            pointer-events: none;
+        }
+        .envelope-body-3d.is-open .envelope-sliding-letter {
+            transform: translateY(-108px) scale(1.03);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-burgundy-800 selection:text-parchment-50 relative">
+
+    <!-- Silent Heart Fountain / Salute Canvas -->
+    <canvas id="heartSaluteCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+
+    <!-- Custom Toast Notification (Zero Sound) -->
+    <div id="toastBox" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none w-[92%] max-w-sm">
+        <div class="bg-burgundy-900 text-parchment-50 px-4 py-3 rounded-2xl shadow-xl border border-parchment-300/30 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+            <span id="toastIcon">❤️</span>
+            <span id="toastText">Скопировано</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 1: 5-STEP CREATOR WIZARD (КОНСТРУКТОР В СТИЛЕ СКРИНШОТОВ)        -->
+    <!-- ===================================================================== -->
+    <div id="creatorWizardView" class="relative z-10 max-w-md mx-auto px-4 pt-6 pb-10">
+
+        <!-- Top Back Button Only (Step Indicator & Dashed Progress Bar Removed) -->
+        <header class="mb-5">
+            <div class="flex items-center justify-between text-xs font-medium text-parchment-200/85">
+                <button type="button" id="wizardBackBtn" onclick="prevWizardStep()"
+                    class="flex items-center gap-1 hover:text-parchment-50 transition py-1">
+                    <span class="text-sm leading-none">‹</span>
+                    <span id="wizardBackLabel">На главную</span>
+                </button>
+                <span></span>
+            </div>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- STEP 1: ДЛЯ КОГО СЮРПРИЗ?                                         -->
+        <!-- ================================================================= -->
+        <section id="wizardStep1" class="animate-pop-in">
+            <h1 class="font-serif text-[34px] sm:text-4xl font-semibold text-parchment-50 leading-tight mb-1.5">
+                Для кого сюрприз?
+            </h1>
+            <p class="text-sm text-parchment-200/80 mb-6">
+                Имена появятся на подарке и в письме.
+            </p>
+
+            <div class="scalloped-card p-2.5 mb-7">
+                <div class="scalloped-inner p-4 sm:p-5 space-y-4">
+                    <!-- Recipient Name -->
+                    <div>
+                        <label for="inputRecipientName" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700 mb-1.5">
+                            ЕЁ / ЕГО ИМЯ
+                        </label>
+                        <input type="text" id="inputRecipientName" maxlength="35" placeholder="Мадина"
+                            class="cream-input w-full px-4 py-3 text-base">
+                    </div>
+
+                    <!-- Sender Name -->
+                    <div>
+                        <label for="inputSenderName" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700 mb-1.5">
+                            ТВОЁ ИМЯ, КАК ПОДПИСАТЬ ПИСЬМО
+                        </label>
+                        <input type="text" id="inputSenderName" maxlength="35" placeholder="Тимур"
+                            class="cream-input w-full px-4 py-3 text-base">
+                    </div>
+
+                    <!-- Optional Relationship Start Date -->
+                    <div class="min-w-0">
+                        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+                            <label for="inputStartDate" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700">
+                                КОГДА ВЫ НАЧАЛИ ВСТРЕЧАТЬСЯ
+                            </label>
+                            <span class="text-[11px] text-ink-500 shrink-0">необязательно</span>
+                        </div>
+                        <div class="min-w-0 overflow-hidden rounded-[14px]">
+                            <input type="date" id="inputStartDate"
+                                class="cream-input block w-full min-w-0 max-w-full px-3.5 py-3 text-sm text-ink-900 box-border">
+                        </div>
+                        <p class="text-xs text-ink-500 mt-1.5">
+                            Покажем «Мы вместе уже N дней»
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" onclick="nextWizardStep()"
+                class="btn-burgundy-3d w-full py-4 rounded-full font-semibold text-base tracking-wide border border-parchment-200/20">
+                Дальше
+            </button>
+
+            <p class="text-center text-xs text-parchment-200/70 mt-4">
+                Черновик сохраняется на этом телефоне · <button type="button" onclick="resetDraft()" class="underline hover:text-parchment-50">Очистить</button>
+            </p>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STEP 2: СЕКРЕТНЫЙ ЗАМОК                                           -->
+        <!-- ================================================================= -->
+        <section id="wizardStep2" class="hidden animate-pop-in">
+            <h1 class="font-serif text-[34px] sm:text-4xl font-semibold text-parchment-50 leading-tight mb-1.5">
+                Секретный замок
+            </h1>
+            <p class="text-sm text-parchment-200/80 mb-6">
+                Письмо откроется только после правильного ответа. Спроси то, что знаете только вы двое.
+            </p>
+
+            <div class="scalloped-card p-2.5 mb-7">
+                <div class="scalloped-inner p-4 sm:p-5 space-y-4">
+
+                    <!-- Mode Toggle Tabs: Вопрос / Код из 4 цифр -->
+                    <div class="grid grid-cols-2 gap-2 p-1.5 rounded-full border border-parchment-300 bg-parchment-200/50">
+                        <button type="button" id="lockTabQuestion" onclick="setLockMode('question')"
+                            class="chip-pill active py-2.5 px-3 text-xs sm:text-sm font-medium text-center">
+                            Вопрос
+                        </button>
+                        <button type="button" id="lockTabPin" onclick="setLockMode('pin')"
+                            class="chip-pill py-2.5 px-3 text-xs sm:text-sm font-medium text-ink-900 text-center">
+                            Код из 4 цифр
+                        </button>
+                    </div>
+
+                    <!-- Question Mode Fields -->
+                    <div id="lockQuestionGroup" class="space-y-3.5">
+                        <div>
+                            <label for="inputSecretQuestion" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700 mb-1.5">
+                                ВОПРОС
+                            </label>
+                            <input type="text" id="inputSecretQuestion" maxlength="90"
+                                placeholder="Свой вопрос или выбери ниже"
+                                class="cream-input w-full px-4 py-3 text-sm sm:text-base">
+                        </div>
+
+                        <!-- Quick-Select Question Chips -->
+                        <div class="flex flex-col items-start gap-2 pt-0.5">
+                            <button type="button" onclick="selectPresetQuestion(this)"
+                                class="chip-pill px-4 py-2 text-xs sm:text-sm text-ink-900 text-left">
+                                Как я чаще всего тебя называю?
+                            </button>
+                            <button type="button" onclick="selectPresetQuestion(this)"
+                                class="chip-pill px-4 py-2 text-xs sm:text-sm text-ink-900 text-left">
+                                Где мы впервые встретились?
+                            </button>
+                            <button type="button" onclick="selectPresetQuestion(this)"
+                                class="chip-pill px-4 py-2 text-xs sm:text-sm text-ink-900 text-left">
+                                Как зовут нашего кота?
+                            </button>
+                            <button type="button" onclick="selectPresetQuestion(this)"
+                                class="chip-pill px-4 py-2 text-xs sm:text-sm text-ink-900 text-left">
+                                Какой мой любимый фильм?
+                            </button>
+                            <button type="button" onclick="selectPresetQuestion(this)"
+                                class="chip-pill px-4 py-2 text-xs sm:text-sm text-ink-900 text-left">
+                                Куда мы ездили летом?
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4-Digit Code Info (shown when 'Код из 4 цифр' selected) -->
+                    <div id="lockPinGroup" class="hidden">
+                        <label for="inputPinPrompt" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700 mb-1.5">
+                            ОПИСАНИЕ КОДА
+                        </label>
+                        <input type="text" id="inputPinPrompt" maxlength="70"
+                            value="Введи наш секретный код из 4 цифр"
+                            class="cream-input w-full px-4 py-3 text-sm">
+                    </div>
+
+                    <!-- Correct Answer -->
+                    <div>
+                        <label for="inputSecretAnswer" id="labelSecretAnswer" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700 mb-1.5">
+                            ПРАВИЛЬНЫЙ ОТВЕТ
+                        </label>
+                        <input type="text" id="inputSecretAnswer" maxlength="40" placeholder="Солнышко"
+                            class="cream-input w-full px-4 py-3 text-base">
+                    </div>
+
+                    <!-- Optional Hint -->
+                    <div>
+                        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+                            <label for="inputSecretHint" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700">
+                                ПОДСКАЗКА
+                            </label>
+                            <span class="text-[11px] text-ink-500">необязательно</span>
+                        </div>
+                        <input type="text" id="inputSecretHint" maxlength="90"
+                            placeholder="То, что светит днём и согревает..."
+                            class="cream-input w-full px-4 py-3 text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" onclick="nextWizardStep()"
+                class="btn-burgundy-3d w-full py-4 rounded-full font-semibold text-base tracking-wide border border-parchment-200/20">
+                Дальше
+            </button>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STEP 3: ТЕКСТ ПИСЬМА                                              -->
+        <!-- ================================================================= -->
+        <section id="wizardStep3" class="hidden animate-pop-in">
+            <h1 class="font-serif text-[34px] sm:text-4xl font-semibold text-parchment-50 leading-tight mb-1.5">
+                Текст письма
+            </h1>
+            <p class="text-sm text-parchment-200/80 mb-6">
+                Письмо появится внутри 3D-конверта с сургучной печатью.
+            </p>
+
+            <div class="scalloped-card p-2.5 mb-7">
+                <div class="scalloped-inner p-4 sm:p-5 space-y-4">
+                    <!-- Auto Salutation & Signature Notice -->
+                    <div class="p-3.5 rounded-xl border border-dashed border-parchment-400 bg-parchment-200/35 text-xs text-ink-700 leading-relaxed">
+                        Обращение «<span id="previewSalutationName" class="font-semibold text-ink-900">Мадина</span>,» и подпись «Твой <span id="previewSignatureName" class="font-semibold text-ink-900">Тимур</span>» добавятся сами.
+                    </div>
+
+                    <!-- Letter Textarea -->
+                    <div>
+                        <label for="inputLetterBody" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700 mb-1.5">
+                            ТЕКСТ ПИСЬМА И ОТКРЫТКИ
+                        </label>
+                        <textarea id="inputLetterBody" rows="9" maxlength="3500"
+                            placeholder="Напиши длинное и тёплое письмо, признание или поздравление для открытки..."
+                            class="cream-input w-full p-4 text-sm sm:text-base leading-relaxed resize-y italic placeholder:italic"></textarea>
+                    </div>
+
+                    <!-- Preset Pills & Character Counter -->
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="applyLetterPreset(1)"
+                                class="chip-pill px-4 py-2 text-xs font-medium text-ink-900">
+                                Пример 1
+                            </button>
+                            <button type="button" onclick="applyLetterPreset(2)"
+                                class="chip-pill px-4 py-2 text-xs font-medium text-ink-900">
+                                Пример 2
+                            </button>
+                        </div>
+
+                        <span class="text-xs text-ink-500 font-medium">
+                            <span id="letterCharCount">0</span> / 3500
+                        </span>
+                    </div>
+
+                    <!-- Optional Custom Audio Upload Section -->
+                    <div class="pt-3 border-t border-dashed border-parchment-300 space-y-2.5">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <label for="inputAudioFile" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700">
+                                МУЗЫКА ДЛЯ ОТКРЫТКИ
+                            </label>
+                            <span class="text-[11px] text-ink-500">необязательно</span>
+                        </div>
+
+                        <input type="file" id="inputAudioFile" accept="audio/*" onchange="handleAudioFileSelected(event)"
+                            class="block w-full text-xs text-ink-700 file:mr-3 file:py-2.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-burgundy-800 file:text-parchment-50 hover:file:bg-burgundy-900 cursor-pointer">
+
+                        <div id="audioTrackBar" class="hidden items-center justify-between gap-2 p-2.5 rounded-xl bg-parchment-200/70 border border-parchment-300">
+                            <div class="min-w-0 flex-1">
+                                <p id="audioTrackName" class="text-xs font-semibold text-ink-900 truncate">melody.mp3</p>
+                                <p id="audioStorageNote" class="text-[11px] text-ink-500 truncate">Готово к воспроизведению</p>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" id="creatorAudioPreviewBtn" onclick="toggleCreatorAudioPreview()"
+                                    class="chip-pill px-3 py-1.5 text-[11px] font-semibold text-ink-900">
+                                    ▶ Слушать
+                                </button>
+                                <button type="button" onclick="clearSelectedAudio()"
+                                    class="chip-pill px-2.5 py-1.5 text-[11px] font-semibold text-burgundy-800"
+                                    title="Удалить музыку">
+                                    ✕
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" onclick="nextWizardStep()"
+                class="btn-burgundy-3d w-full py-4 rounded-full font-semibold text-base tracking-wide border border-parchment-200/20">
+                Дальше
+            </button>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STEP 4: ФИНАЛЬНАЯ ФРАЗА                                           -->
+        <!-- ================================================================= -->
+        <section id="wizardStep4" class="hidden animate-pop-in">
+            <h1 class="font-serif text-[34px] sm:text-4xl font-semibold text-parchment-50 leading-tight mb-1.5">
+                Финальная фраза
+            </h1>
+            <p class="text-sm text-parchment-200/80 mb-6">
+                Последний экран: крупная надпись и салют из сердец.
+            </p>
+
+            <div class="scalloped-card p-2.5 mb-7">
+                <div class="scalloped-inner p-4 sm:p-5 space-y-4">
+                    <div>
+                        <div class="flex items-baseline justify-between gap-2 mb-1.5">
+                            <label for="inputFinalPhrase" class="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700">
+                                ФРАЗА НА ПОСЛЕДНЕМ ЭКРАНЕ
+                            </label>
+                            <span class="text-[11px] text-ink-500">необязательно</span>
+                        </div>
+                        <input type="text" id="inputFinalPhrase" maxlength="70"
+                            placeholder="Я люблю тебя"
+                            class="cream-input w-full px-4 py-3 text-base">
+                        <p id="finalPhraseFallbackNote" class="text-xs text-ink-500 mt-1.5">
+                            Если оставить пустым, будет «Я люблю тебя»
+                        </p>
+                    </div>
+
+                    <div id="finalPhraseChips" class="flex flex-col items-start gap-2"></div>
+
+                    <div id="liveFinalPhrasePreview"
+                        class="velvet-burgundy-panel rounded-2xl px-5 py-9 text-center font-serif text-2xl sm:text-3xl text-parchment-50 leading-snug">
+                        Я люблю тебя
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" onclick="nextWizardStep()"
+                class="btn-burgundy-3d w-full py-4 rounded-full font-semibold text-base tracking-wide border border-parchment-200/20">
+                Дальше
+            </button>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STEP 5: ССЫЛКА ГОТОВА                                             -->
+        <!-- ================================================================= -->
+        <section id="wizardStep5" class="hidden animate-pop-in">
+            <h1 class="font-serif text-[34px] sm:text-4xl font-semibold text-parchment-50 leading-tight mb-1.5">
+                Сюрприз готов!
+            </h1>
+            <p class="text-sm text-parchment-200/80 mb-6">
+                Отправь эту ссылку для <span id="summaryRecipientName" class="font-semibold text-parchment-50 underline decoration-parchment-300/50">Мадина</span>.
+            </p>
+
+            <div class="scalloped-card p-2.5 mb-6">
+                <div class="scalloped-inner p-4 sm:p-5 space-y-4">
+                    <label for="generatedShareUrl" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-700">
+                        ССЫЛКА НА СЮРПРИЗ
+                    </label>
+                    <input type="text" id="generatedShareUrl" readonly
+                        class="cream-input w-full px-3.5 py-3 text-xs text-ink-700 select-all">
+
+                    <button type="button" onclick="shareGeneratedLink()"
+                        class="btn-burgundy-3d w-full py-3.5 rounded-full font-semibold text-sm sm:text-base tracking-wide">
+                        Отправить ссылку другу ❤️
+                    </button>
+
+                    <button type="button" onclick="shareToInstagram()"
+                        class="chip-pill w-full py-3.5 rounded-full font-semibold text-sm text-ink-900">
+                        Отправить через Instagram 📩
+                    </button>
+
+                    <button type="button" onclick="openRecipientPreview()"
+                        class="chip-pill w-full py-3.5 rounded-full font-semibold text-sm text-ink-900">
+                        Открыть предпросмотр
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODE 2: RECIPIENT EXPERIENCE (ЭКРАНЫ ДЛЯ ПОЛУЧАТЕЛЯ)                 -->
+    <!-- ===================================================================== -->
+    <main id="recipientExperienceView" class="hidden relative z-10 max-w-md mx-auto min-h-screen flex flex-col justify-center px-4 py-8">
+        <!-- Optional Preview Return Bar (only shown when testing from Creator Step 5) -->
+        <div id="previewTopBar" class="hidden justify-between items-center mb-4">
+            <button type="button" onclick="exitRecipientPreview()"
+                class="text-xs font-medium text-parchment-200/85 hover:text-parchment-50 flex items-center gap-1 py-1">
+                <span>‹</span>
+                <span>Вернуться в конструктор</span>
+            </button>
+            <span class="text-[11px] uppercase tracking-widest text-parchment-200/70 font-semibold">Предпросмотр</span>
+        </div>
+
+        <!-- Subtle Floating Music Control Pill (Shown Only When Track Is Attached) -->
+        <div id="recipientMusicControl" class="hidden fixed top-4 right-4 z-40">
+            <button type="button" id="recipientMusicToggleBtn" onclick="toggleRecipientMusic()"
+                class="chip-pill px-3.5 py-2 text-xs font-semibold text-ink-900 shadow-md flex items-center gap-1.5">
+                <span id="recipientMusicIcon">⏸</span>
+                <span id="recipientMusicLabel">Пауза</span>
+            </button>
+        </div>
+
+        <div class="my-auto w-full">
+            <!-- ============================================================= -->
+            <!-- RECIPIENT STAGE 1: SECRET LOCK (СЕКРЕТНЫЙ ЗАМОК)              -->
+            <!-- ============================================================= -->
+            <section id="recStage1Lock" class="hidden animate-pop-in">
+                <p class="text-xs uppercase tracking-[0.18em] text-parchment-200/80 font-semibold text-center mb-1.5">
+                    Привет, <span id="recNameStage1">Мадина</span>
+                </p>
+                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment-50 text-center leading-tight mb-5">
+                    Секретный замок
+                </h1>
+
+                <div id="recLockCard" class="scalloped-card p-2.5 mb-5">
+                    <form onsubmit="verifyRecipientLock(event)" class="scalloped-inner p-5 sm:p-6 space-y-4">
+                        <p id="recQuestionDisplay" class="font-serif text-2xl text-ink-900 text-center leading-snug">
+                            Как я чаще всего тебя называю?
+                        </p>
+
+                        <input type="text" id="recLockAnswerInput" autocomplete="off"
+                            placeholder="Введи ответ..."
+                            class="cream-input w-full px-4 py-3 text-base text-center">
+
+                        <p id="recLockErrorText" class="hidden text-xs text-burgundy-800 font-medium text-center">
+                            Не совсем так, попробуй ещё раз
+                        </p>
+
+                        <button type="submit" class="btn-burgundy-3d w-full py-3.5 rounded-full font-semibold text-base">
+                            Открыть
+                        </button>
+
+                        <div id="recHintSection" class="hidden pt-2 text-center">
+                            <button type="button" onclick="toggleRecipientHint()"
+                                class="text-xs text-ink-700 underline underline-offset-4 hover:text-burgundy-800">
+                                Подсказка
+                            </button>
+                            <p id="recHintText" class="hidden text-xs text-ink-700 italic mt-2 bg-parchment-200/70 p-2.5 rounded-xl">
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- RECIPIENT STAGE 2: "ТЫ МЕНЯ ЛЮБИШЬ?"                             -->
+            <!-- ============================================================= -->
+            <section id="recStage2Love" class="hidden animate-pop-in text-center">
+                <div class="scalloped-card p-2.5 mb-6">
+                    <div class="scalloped-inner p-6 sm:p-8 space-y-5">
+                        <div class="text-3xl text-burgundy-800">♥</div>
+                        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink-900 leading-tight">
+                            <span id="recNameStage2">Мадина</span>, ты меня любишь?
+                        </h1>
+                        <p id="recLoveSubcaption" class="text-sm text-ink-700">
+                            Выбери ответ, чтобы открыть конверт
+                        </p>
+
+                        <div class="flex flex-col items-center justify-center gap-3.5 pt-2">
+                            <button type="button" id="recYesButton" onclick="handleRecipientYes()"
+                                class="btn-burgundy-3d rounded-full font-semibold text-base px-8 py-3.5">
+                                Да ❤️
+                            </button>
+
+                            <button type="button" id="recNoButton" onclick="handleRecipientNo()"
+                                class="chip-pill px-6 py-2.5 text-sm font-medium text-ink-700 transition-transform duration-200">
+                                Нет
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- RECIPIENT STAGE 3: 3D BURGUNDY VELVET ENVELOPE                 -->
+            <!-- ============================================================= -->
+            <section id="recStage3Envelope" class="hidden animate-pop-in text-center">
+                <p class="text-xs uppercase tracking-[0.2em] text-parchment-200/80 font-semibold mb-2">
+                    Для тебя · <span id="envRecipientBadge">Мадина</span>
+                </p>
+                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment-50 mb-6">
+                    Твоё письмо готово
+                </h1>
+
+                <div class="envelope-stage-3d mb-6" onclick="openVintageEnvelope3D()">
+                    <div id="vintageEnvelope3D" class="envelope-body-3d">
+                        <div class="envelope-sliding-letter flex flex-col items-center justify-center">
+                            <span class="text-[11px] uppercase tracking-[0.2em] text-burgundy-700 font-semibold">Письмо для</span>
+                            <span id="envCardName" class="font-serif text-2xl font-semibold text-ink-900 mt-1">Мадина</span>
+                            <span class="text-xs text-ink-500 mt-1">♥</span>
+                        </div>
+                        <div class="env-flap-left"></div>
+                        <div class="env-flap-right"></div>
+                        <div class="env-flap-bottom"></div>
+                        <div class="env-flap-top"></div>
+                        <div class="wax-heart-seal" aria-label="Открыть письмо">
+                            <div class="wax-heart-seal-ring">♥</div>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="recEnvelopeHint" class="text-sm text-parchment-200/85">
+                    Нажми на сургучную печать, чтобы открыть конверт
+                </p>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- RECIPIENT STAGE 4A: THE GRAND VINTAGE LETTER & POSTCARD       -->
+            <!-- ============================================================= -->
+            <section id="recStage4Letter" class="hidden animate-pop-in">
+                <div class="scalloped-card p-3 mb-7">
+                    <div class="grand-letter-card p-7 sm:p-10 space-y-6">
+                        <!-- Top Ornamental Header -->
+                        <div class="text-center space-y-2">
+                            <p class="text-[11px] uppercase tracking-[0.24em] text-burgundy-700 font-semibold">
+                                ✦ ОТКРЫТКА И ЛИЧНОЕ ПИСЬМО ✦
+                            </p>
+
+                            <!-- Optional Relationship Days Badge -->
+                            <div id="recTogetherBadgeWrapper" class="hidden pt-1">
+                                <span id="recTogetherBadge" class="inline-block px-4 py-1.5 rounded-full bg-parchment-200 border border-dashed border-parchment-400 text-xs sm:text-sm font-medium text-burgundy-800">
+                                    Мы вместе уже 100 дней ♥
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-dashed border-parchment-400/80"></div>
+
+                        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink-900 leading-tight">
+                            Дорогая <span id="recLetterGreetingName" class="text-burgundy-800">Мадина</span>,
+                        </h2>
+
+                        <!-- Expanded Multi-Paragraph Letter Body -->
+                        <div id="recLetterMessageBody" class="space-y-4 text-base sm:text-[18px] text-ink-900 leading-[1.82] font-normal">
+                            Текст письма...
+                        </div>
+
+                        <div class="pt-5 border-t border-dashed border-parchment-400/80 flex items-end justify-between gap-4">
+                            <span class="font-serif text-2xl text-burgundy-700/70 select-none">❦</span>
+                            <div class="text-right">
+                                <p class="text-xs uppercase tracking-[0.14em] text-ink-500 mb-1">С любовью и нежностью,</p>
+                                <p id="recLetterSignature" class="font-serif italic text-3xl font-semibold text-burgundy-800">
+                                    Твой Тимур
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" onclick="revealFinalHeartSalute()"
+                    class="btn-burgundy-3d w-full py-4 rounded-full font-semibold text-base tracking-wide border border-parchment-200/20">
+                    Ещё кое-что...
+                </button>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- RECIPIENT STAGE 4B: FINAL VELVET BURGUNDY PHRASE & HEART SALUTE -->
+            <!-- ============================================================= -->
+            <section id="recStage4Final" class="hidden animate-pop-in">
+                <div class="velvet-burgundy-panel rounded-3xl px-7 py-16 sm:py-20 text-center relative overflow-hidden border border-parchment-300/30">
+                    <div class="text-parchment-200/80 text-base mb-5 tracking-[0.28em]">✦ ♥ ✦</div>
+                    <h1 id="recFinalBigPhrase" class="font-serif text-4xl sm:text-5xl font-semibold text-parchment-50 leading-tight tracking-wide">
+                        Я люблю тебя, Мадина
+                    </h1>
+                    <p class="font-serif italic text-xl text-parchment-200/85 mt-4">
+                        Навсегда в моём сердце
+                    </p>
+                    <div class="mt-7 w-16 border-b border-dashed border-parchment-200/35 mx-auto"></div>
+                    <p id="recFinalFromSub" class="text-xs text-parchment-200/80 mt-5 tracking-[0.16em] uppercase">
+                        От всего сердца · Тимур
+                    </p>
+                </div>
+
+                <div class="mt-6 flex flex-col gap-2.5">
+                    <button type="button" onclick="triggerHeartSalute()"
+                        class="chip-pill w-full py-3.5 rounded-full text-xs sm:text-sm font-semibold text-ink-900">
+                        Запустить салют из сердец ♥
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Hidden HTML5 Audio Element for Optional User Music -->
+    <audio id="surpriseAudioPlayer" loop preload="metadata"></audio>
+
+    <script>
+        // =====================================================================
+        // 1. STATE, INDEXEDDB AUDIO STORE & CONSTANTS
+        // =====================================================================
+        const STORAGE_KEY = 'surprizo_vintage_draft_v1';
+        const AUDIO_DB_NAME = 'surprizo_audio_db_v1';
+        const AUDIO_STORE_NAME = 'tracks';
+        const MAX_INLINE_AUDIO_BYTES = 1400000; // ~1.4MB safe hash size for cross-device link
+
+        let currentWizardStep = 1;
+        const TOTAL_WIZARD_STEPS = 5;
+
+        let surpriseConfig = {
+            to: '',
+            from: '',
+            date: '',
+            lockMode: 'question', // 'question' | 'pin'
+            question: 'Как я чаще всего тебя называю?',
+            answer: '',
+            hint: '',
+            letter: '',
+            finalPhrase: '',
+            audioName: '',
+            audioMime: '',
+            audioDataUrl: ''
+        };
+
+        let activeObjectUrl = null;
+        let isPreviewSession = false;
+        let noButtonClickCount = 0;
+        let isEnvelopeOpened = false;
+
+        const NO_BUTTON_PHRASES = [
+            'Точно нет?',
+            'Подумай ещё...',
+            'А если честно?',
+            'Не нажимай сюда!',
+            'Ну пожалуйста!',
+            'Кнопка «Нет» сломалась ❤️',
+            'Выбирай «Да ❤️»!'
+        ];
+
+        const LETTER_PRESETS = {
+            1: 'Спасибо тебе за каждый день, наполненный теплом, смехом и уютом. Рядом с тобой даже самые обычные моменты становятся особенными и запоминаются надолго.\n\nЯ очень ценю твою доброту, твою искреннюю улыбку и то, как легко и спокойно мне рядом с тобой. Когда ты улыбаешься, будто становится светлее вокруг.\n\nПусть впереди у нас будет ещё больше счастливых встреч, долгих прогулок, тёплых разговоров и красивых воспоминаний, которые мы будем беречь!',
+            2: 'Иногда в суете дней мы откладываем самые важные слова на потом. Сегодня я хочу сказать их тебе от всего сердца.\n\nТы — человек, который делает мою жизнь ярче, глубже и роднее с каждым новым днём. Спасибо за твоё внимание, поддержку и за то, что ты просто есть.\n\nЯ хочу, чтобы ты всегда чувствовала, как сильно тебя любят и ценят. Пусть каждый твой день будет наполнен радостью и гармонией!'
+        };
+
+        // IndexedDB Helper for Local Large Audio Persistence
+        function openAudioDb() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) {
+                    reject(new Error('IndexedDB unavailable'));
+                    return;
+                }
+                const req = indexedDB.open(AUDIO_DB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(AUDIO_STORE_NAME)) {
+                        db.createObjectStore(AUDIO_STORE_NAME);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveAudioBlobToDb(blob, name, mime) {
+            try {
+                const db = await openAudioDb();
+                const tx = db.transaction(AUDIO_STORE_NAME, 'readwrite');
+                tx.objectStore(AUDIO_STORE_NAME).put({ blob, name, mime }, 'current_track');
+            } catch (e) {}
+        }
+
+        async function loadAudioBlobFromDb() {
+            try {
+                const db = await openAudioDb();
+                return new Promise((resolve) => {
+                    const tx = db.transaction(AUDIO_STORE_NAME, 'readonly');
+                    const req = tx.objectStore(AUDIO_STORE_NAME).get('current_track');
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                });
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function deleteAudioBlobFromDb() {
+            try {
+                const db = await openAudioDb();
+                const tx = db.transaction(AUDIO_STORE_NAME, 'readwrite');
+                tx.objectStore(AUDIO_STORE_NAME).delete('current_track');
+            } catch (e) {}
+        }
+
+        // =====================================================================
+        // 2. INITIALIZATION & URL / DRAFT HANDLING
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            resizeHeartCanvas();
+            window.addEventListener('resize', resizeHeartCanvas);
+
+            const letterTextarea = document.getElementById('inputLetterBody');
+            letterTextarea.addEventListener('input', () => {
+                document.getElementById('letterCharCount').textContent = letterTextarea.value.length;
+                saveDraftToStorage();
+            });
+
+            const finalPhraseInput = document.getElementById('inputFinalPhrase');
+            finalPhraseInput.addEventListener('input', () => {
+                updateLiveFinalPhrasePreview();
+                saveDraftToStorage();
+            });
+
+            ['inputRecipientName', 'inputSenderName', 'inputStartDate', 'inputSecretQuestion', 'inputPinPrompt', 'inputSecretAnswer', 'inputSecretHint'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('input', saveDraftToStorage);
+            });
+
+            // Check if opened via shared link (#s=...)
+            const hash = window.location.hash;
+            if (hash && hash.startsWith('#s=')) {
+                const decoded = decodePayloadFromUrl(hash.slice(3));
+                if (decoded && decoded.to && decoded.answer && decoded.letter) {
+                    surpriseConfig = {
+                        to: decoded.to,
+                        from: decoded.from || 'Твой близкий человек',
+                        date: decoded.date || '',
+                        lockMode: decoded.lockMode || 'question',
+                        question: decoded.question || 'Как я чаще всего тебя называю?',
+                        answer: decoded.answer,
+                        hint: decoded.hint || '',
+                        letter: decoded.letter,
+                        finalPhrase: decoded.finalPhrase || `Я люблю тебя, ${decoded.to}`,
+                        audioName: decoded.audioName || '',
+                        audioMime: decoded.audioMime || '',
+                        audioDataUrl: decoded.audioDataUrl || ''
+                    };
+                    launchRecipientExperience(false);
+                    return;
+                }
+            }
+
+            // Otherwise load draft and optional local audio from IndexedDB
+            loadDraftFromStorage();
+            const storedAudio = await loadAudioBlobFromDb();
+            if (storedAudio && storedAudio.blob && !surpriseConfig.audioDataUrl) {
+                if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
+                activeObjectUrl = URL.createObjectURL(storedAudio.blob);
+                surpriseConfig.audioName = storedAudio.name || 'Мелодия';
+                surpriseConfig.audioMime = storedAudio.mime || storedAudio.blob.type || 'audio/mpeg';
+                renderAudioTrackBar(
+                    surpriseConfig.audioName,
+                    'Сохранена на этом устройстве (локально)'
+                );
+            }
+            goToWizardStep(1);
+        });
+
+        // UTF-8 Safe Base64 Encoding & Decoding
+        function encodePayloadToUrl(obj) {
+            const compact = {
+                t: obj.to,
+                f: obj.from,
+                d: obj.date,
+                m: obj.lockMode,
+                q: obj.question,
+                a: obj.answer,
+                h: obj.hint,
+                l: obj.letter,
+                p: obj.finalPhrase,
+                an: obj.audioDataUrl ? obj.audioName : '',
+                am: obj.audioDataUrl ? obj.audioMime : '',
+                ad: obj.audioDataUrl || ''
+            };
+            const jsonStr = JSON.stringify(compact);
+            const bytes = new TextEncoder().encode(jsonStr);
+            let bin = '';
+            bytes.forEach(b => bin += String.fromCharCode(b));
+            const base64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            const baseUrl = window.location.origin + window.location.pathname;
+            return `${baseUrl}#s=${base64}`;
+        }
+
+        function decodePayloadFromUrl(encoded) {
+            try {
+                let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+                while (base64.length % 4) base64 += '=';
+                const bin = atob(base64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                const jsonStr = new TextDecoder().decode(bytes);
+                const c = JSON.parse(jsonStr);
+                return {
+                    to: c.t || '',
+                    from: c.f || '',
+                    date: c.d || '',
+                    lockMode: c.m || 'question',
+                    question: c.q || '',
+                    answer: c.a || '',
+                    hint: c.h || '',
+                    letter: c.l || '',
+                    finalPhrase: c.p || '',
+                    audioName: c.an || '',
+                    audioMime: c.am || '',
+                    audioDataUrl: c.ad || ''
+                };
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveDraftToStorage() {
+            syncConfigFromInputs();
+            const lightDraft = {
+                to: surpriseConfig.to,
+                from: surpriseConfig.from,
+                date: surpriseConfig.date,
+                lockMode: surpriseConfig.lockMode,
+                question: surpriseConfig.question,
+                answer: surpriseConfig.answer,
+                hint: surpriseConfig.hint,
+                letter: surpriseConfig.letter,
+                finalPhrase: surpriseConfig.finalPhrase,
+                audioName: surpriseConfig.audioName,
+                audioMime: surpriseConfig.audioMime,
+                audioDataUrl: surpriseConfig.audioDataUrl
+            };
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(lightDraft));
+            } catch (e) {}
+        }
+
+        function loadDraftFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (!saved) return;
+
+                surpriseConfig = { ...surpriseConfig, ...saved };
+                document.getElementById('inputRecipientName').value = surpriseConfig.to || '';
+                document.getElementById('inputSenderName').value = surpriseConfig.from || '';
+                document.getElementById('inputStartDate').value = surpriseConfig.date || '';
+                document.getElementById('inputSecretQuestion').value = surpriseConfig.question || '';
+                document.getElementById('inputSecretAnswer').value = surpriseConfig.answer || '';
+                document.getElementById('inputSecretHint').value = surpriseConfig.hint || '';
+                document.getElementById('inputLetterBody').value = surpriseConfig.letter || '';
+                document.getElementById('letterCharCount').textContent = (surpriseConfig.letter || '').length;
+                document.getElementById('inputFinalPhrase').value = surpriseConfig.finalPhrase || '';
+
+                setLockMode(surpriseConfig.lockMode || 'question', true);
+                if (surpriseConfig.audioName && surpriseConfig.audioDataUrl) {
+                    renderAudioTrackBar(surpriseConfig.audioName, 'Встроена в ссылку');
+                }
+            } catch (e) {}
+        }
+
+        async function resetDraft() {
+            localStorage.removeItem(STORAGE_KEY);
+            await clearSelectedAudio(true);
+            document.getElementById('inputRecipientName').value = '';
+            document.getElementById('inputSenderName').value = '';
+            document.getElementById('inputStartDate').value = '';
+            document.getElementById('inputSecretQuestion').value = '';
+            document.getElementById('inputSecretAnswer').value = '';
+            document.getElementById('inputSecretHint').value = '';
+            document.getElementById('inputLetterBody').value = '';
+            document.getElementById('letterCharCount').textContent = '0';
+            document.getElementById('inputFinalPhrase').value = '';
+            setLockMode('question', true);
+            showToast('Черновик очищен', '✨');
+        }
+
+        // =====================================================================
+        // 3. CREATOR WIZARD NAVIGATION & STEP LOGIC (NO TOP STEP BAR)
+        // =====================================================================
+        function syncConfigFromInputs() {
+            const toVal = document.getElementById('inputRecipientName').value.trim();
+            const fromVal = document.getElementById('inputSenderName').value.trim();
+            const dateVal = document.getElementById('inputStartDate').value;
+            const mode = surpriseConfig.lockMode;
+
+            const qVal = mode === 'pin'
+                ? (document.getElementById('inputPinPrompt').value.trim() || 'Введи наш секретный код из 4 цифр')
+                : (document.getElementById('inputSecretQuestion').value.trim() || 'Как я чаще всего тебя называю?');
+
+            const ansVal = document.getElementById('inputSecretAnswer').value.trim();
+            const hintVal = document.getElementById('inputSecretHint').value.trim();
+            const letterVal = document.getElementById('inputLetterBody').value.trim();
+            const finalVal = document.getElementById('inputFinalPhrase').value.trim();
+
+            surpriseConfig = {
+                ...surpriseConfig,
+                to: toVal,
+                from: fromVal,
+                date: dateVal,
+                lockMode: mode,
+                question: qVal,
+                answer: ansVal,
+                hint: hintVal,
+                letter: letterVal,
+                finalPhrase: finalVal
+            };
+        }
+
+        function goToWizardStep(step) {
+            currentWizardStep = step;
+
+            for (let i = 1; i <= TOTAL_WIZARD_STEPS; i++) {
+                const sec = document.getElementById(`wizardStep${i}`);
+                if (sec) {
+                    if (i === step) sec.classList.remove('hidden');
+                    else sec.classList.add('hidden');
+                }
+            }
+
+            document.getElementById('wizardBackLabel').textContent = step === 1 ? 'На главную' : 'Назад';
+
+            const recName = surpriseConfig.to || 'Мадина';
+            const sndName = surpriseConfig.from || 'Тимур';
+
+            if (step === 3) {
+                document.getElementById('previewSalutationName').textContent = recName;
+                document.getElementById('previewSignatureName').textContent = sndName;
+            } else if (step === 4) {
+                renderFinalPhraseChips(recName);
+                updateLiveFinalPhrasePreview();
+            } else if (step === 5) {
+                document.getElementById('summaryRecipientName').textContent = recName;
+                const finalObj = {
+                    ...surpriseConfig,
+                    finalPhrase: surpriseConfig.finalPhrase || `Я люблю тебя, ${recName}`
+                };
+                document.getElementById('generatedShareUrl').value = encodePayloadToUrl(finalObj);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevWizardStep() {
+            stopCreatorAudioPreview();
+            if (currentWizardStep > 1) {
+                goToWizardStep(currentWizardStep - 1);
+            } else {
+                showToast('Вы на первом экране', '♥');
+            }
+        }
+
+        function nextWizardStep() {
+            stopCreatorAudioPreview();
+            syncConfigFromInputs();
+
+            if (currentWizardStep === 1) {
+                if (!surpriseConfig.to) {
+                    showToast('Укажите имя получателя', '⚠️');
+                    document.getElementById('inputRecipientName').focus();
+                    return;
+                }
+                if (!surpriseConfig.from) {
+                    showToast('Укажите ваше имя для подписи', '⚠️');
+                    document.getElementById('inputSenderName').focus();
+                    return;
+                }
+            }
+
+            if (currentWizardStep === 2) {
+                if (!surpriseConfig.answer) {
+                    showToast('Введите правильный ответ для замка', '🔒');
+                    document.getElementById('inputSecretAnswer').focus();
+                    return;
+                }
+                if (surpriseConfig.lockMode === 'pin' && !/^\d{4}$/.test(surpriseConfig.answer)) {
+                    showToast('Код должен состоять ровно из 4 цифр', '🔢');
+                    document.getElementById('inputSecretAnswer').focus();
+                    return;
+                }
+            }
+
+            if (currentWizardStep === 3) {
+                if (!surpriseConfig.letter) {
+                    showToast('Напишите текст письма или выберите пример', '✍️');
+                    document.getElementById('inputLetterBody').focus();
+                    return;
+                }
+            }
+
+            saveDraftToStorage();
+            if (currentWizardStep < TOTAL_WIZARD_STEPS) {
+                goToWizardStep(currentWizardStep + 1);
+            }
+        }
+
+        // Step 2 Helpers
+        function setLockMode(mode, skipSave = false) {
+            surpriseConfig.lockMode = mode;
+            const tabQ = document.getElementById('lockTabQuestion');
+            const tabP = document.getElementById('lockTabPin');
+            const grpQ = document.getElementById('lockQuestionGroup');
+            const grpP = document.getElementById('lockPinGroup');
+            const ansInput = document.getElementById('inputSecretAnswer');
+            const ansLabel = document.getElementById('labelSecretAnswer');
+
+            if (mode === 'pin') {
+                tabP.classList.add('active');
+                tabP.classList.remove('text-ink-900');
+                tabQ.classList.remove('active');
+                tabQ.classList.add('text-ink-900');
+
+                grpQ.classList.add('hidden');
+                grpP.classList.remove('hidden');
+
+                ansLabel.textContent = 'КОД ИЗ 4 ЦИФР';
+                ansInput.placeholder = '1402';
+                ansInput.maxLength = 4;
+                ansInput.inputMode = 'numeric';
+            } else {
+                tabQ.classList.add('active');
+                tabQ.classList.remove('text-ink-900');
+                tabP.classList.remove('active');
+                tabP.classList.add('text-ink-900');
+
+                grpP.classList.add('hidden');
+                grpQ.classList.remove('hidden');
+
+                ansLabel.textContent = 'ПРАВИЛЬНЫЙ ОТВЕТ';
+                ansInput.placeholder = 'Солнышко';
+                ansInput.maxLength = 40;
+                ansInput.inputMode = 'text';
+            }
+            if (!skipSave) saveDraftToStorage();
+        }
+
+        function selectPresetQuestion(btn) {
+            const text = btn.textContent.trim();
+            document.getElementById('inputSecretQuestion').value = text;
+            document.querySelectorAll('#lockQuestionGroup .chip-pill').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            saveDraftToStorage();
+        }
+
+        // Step 3 Helpers: Letter Presets & Audio File Handling
+        function applyLetterPreset(num) {
+            const text = LETTER_PRESETS[num];
+            const textarea = document.getElementById('inputLetterBody');
+            textarea.value = text;
+            document.getElementById('letterCharCount').textContent = text.length;
+            saveDraftToStorage();
+        }
+
+        async function handleAudioFileSelected(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            stopCreatorAudioPreview();
+            if (activeObjectUrl) {
+                URL.revokeObjectURL(activeObjectUrl);
+                activeObjectUrl = null;
+            }
+
+            const blobUrl = URL.createObjectURL(file);
+            activeObjectUrl = blobUrl;
+            surpriseConfig.audioName = file.name;
+            surpriseConfig.audioMime = file.type || 'audio/mpeg';
+            surpriseConfig.audioDataUrl = '';
+
+            await saveAudioBlobToDb(file, file.name, surpriseConfig.audioMime);
+
+            if (file.size <= MAX_INLINE_AUDIO_BYTES) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    surpriseConfig.audioDataUrl = reader.result || '';
+                    renderAudioTrackBar(file.name, 'Встроена в ссылку (работает на других устройствах)');
+                    saveDraftToStorage();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                renderAudioTrackBar(file.name, 'Большой файл: сохранён локально для этого устройства');
+                saveDraftToStorage();
+            }
+        }
+
+        function renderAudioTrackBar(name, note) {
+            const bar = document.getElementById('audioTrackBar');
+            bar.classList.remove('hidden');
+            bar.classList.add('flex');
+            document.getElementById('audioTrackName').textContent = name;
+            document.getElementById('audioStorageNote').textContent = note;
+        }
+
+        async function clearSelectedAudio(silent = false) {
+            stopCreatorAudioPreview();
+            if (activeObjectUrl) {
+                URL.revokeObjectURL(activeObjectUrl);
+                activeObjectUrl = null;
+            }
+            surpriseConfig.audioName = '';
+            surpriseConfig.audioMime = '';
+            surpriseConfig.audioDataUrl = '';
+
+            const fileInput = document.getElementById('inputAudioFile');
+            if (fileInput) fileInput.value = '';
+
+            const bar = document.getElementById('audioTrackBar');
+            bar.classList.add('hidden');
+            bar.classList.remove('flex');
+
+            await deleteAudioBlobFromDb();
+            saveDraftToStorage();
+            if (!silent) showToast('Музыка удалена', '🎵');
+        }
+
+        function getResolvedAudioSource() {
+            if (surpriseConfig.audioDataUrl) return surpriseConfig.audioDataUrl;
+            if (activeObjectUrl) return activeObjectUrl;
+            return '';
+        }
+
+        function toggleCreatorAudioPreview() {
+            const player = document.getElementById('surpriseAudioPlayer');
+            const btn = document.getElementById('creatorAudioPreviewBtn');
+            const src = getResolvedAudioSource();
+            if (!src) {
+                showToast('Сначала выберите аудиофайл', '🎵');
+                return;
+            }
+            if (!player.paused && player.src === src) {
+                player.pause();
+                btn.textContent = '▶ Слушать';
+            } else {
+                player.src = src;
+                player.play().then(() => {
+                    btn.textContent = '⏸ Стоп';
+                }).catch(() => {
+                    showToast('Не удалось воспроизвести файл', '⚠️');
+                });
+            }
+        }
+
+        function stopCreatorAudioPreview() {
+            const player = document.getElementById('surpriseAudioPlayer');
+            const btn = document.getElementById('creatorAudioPreviewBtn');
+            if (!player.paused) player.pause();
+            if (btn) btn.textContent = '▶ Слушать';
+        }
+
+        // Step 4 Helpers
+        function renderFinalPhraseChips(recName) {
+            const phrases = [
+                `Я люблю тебя, ${recName}`,
+                `Ты моё счастье, ${recName}`,
+                `Спасибо, что ты есть`,
+                `До встречи, ${recName}`
+            ];
+            const container = document.getElementById('finalPhraseChips');
+            container.innerHTML = '';
+
+            const currentVal = document.getElementById('inputFinalPhrase').value.trim() || phrases[0];
+            if (!document.getElementById('inputFinalPhrase').value.trim()) {
+                document.getElementById('inputFinalPhrase').value = phrases[0];
+            }
+
+            document.getElementById('finalPhraseFallbackNote').textContent =
+                `Если оставить пустым, будет «Я люблю тебя, ${recName}»`;
+
+            phrases.forEach(phrase => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'chip-pill px-4 py-2 text-xs sm:text-sm text-ink-900 text-left';
+                if (phrase === currentVal) btn.classList.add('active');
+                btn.textContent = phrase;
+                btn.onclick = () => {
+                    document.getElementById('inputFinalPhrase').value = phrase;
+                    container.querySelectorAll('.chip-pill').forEach(c => c.classList.remove('active'));
+                    btn.classList.add('active');
+                    updateLiveFinalPhrasePreview();
+                    saveDraftToStorage();
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function updateLiveFinalPhrasePreview() {
+            const recName = surpriseConfig.to || 'Мадина';
+            const val = document.getElementById('inputFinalPhrase').value.trim();
+            document.getElementById('liveFinalPhrasePreview').textContent = val || `Я люблю тебя, ${recName}`;
+        }
+
+        // Step 5 Helpers
+        // Opens the phone's native share sheet so the creator can choose
+        // WhatsApp, Telegram, Messages, or another app/contact.
+        async function shareGeneratedLink() {
+            const url = document.getElementById('generatedShareUrl').value.trim();
+            if (!url) {
+                showToast('Сначала создай ссылку на открытку', '⚠️');
+                return;
+            }
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'Тебе открытка ❤️',
+                        text: 'Для тебя есть особенная открытка. Открой ссылку и ответь на секретный вопрос:',
+                        url
+                    });
+                    return;
+                } catch (error) {
+                    // If the user closes the share sheet, do not show an error.
+                    if (error && error.name === 'AbortError') return;
+                }
+            }
+
+            // Fallback for browsers without native sharing.
+            const temp = document.createElement('textarea');
+            temp.value = url;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            temp.setSelectionRange(0, 99999);
+            try {
+                const copied = document.execCommand('copy');
+                showToast(copied
+                    ? 'Ссылка скопирована! Отправь её другу ❤️'
+                    : 'Скопируй ссылку вручную и отправь другу', copied ? '💌' : 'ℹ️');
+            } catch (e) {
+                showToast('Скопируй ссылку вручную и отправь другу', 'ℹ️');
+            }
+            document.body.removeChild(temp);
+        }
+
+        async function shareToInstagram() {
+            const url = document.getElementById('generatedShareUrl').value.trim();
+            if (!url) {
+                showToast('Сначала создай ссылку на открытку', '⚠️');
+                return;
+            }
+
+            let copied = false;
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(url);
+                    copied = true;
+                } else {
+                    const temp = document.createElement('textarea');
+                    temp.value = url;
+                    temp.style.position = 'fixed';
+                    temp.style.opacity = '0';
+                    document.body.appendChild(temp);
+                    temp.select();
+                    temp.setSelectionRange(0, 99999);
+                    copied = document.execCommand('copy');
+                    document.body.removeChild(temp);
+                }
+            } catch (error) {
+                copied = false;
+            }
+
+            if (copied) {
+                showToast('Ссылка скопирована. Вставь её в Instagram DM ❤️', '📩');
+            } else {
+                showToast('Скопируй ссылку и вставь её в Instagram DM', 'ℹ️');
+            }
+
+            // Instagram does not allow websites to pre-fill a DM with a URL.
+            // Open the inbox; the user pastes the copied link into the conversation.
+            window.open('https://www.instagram.com/direct/inbox/', '_blank', 'noopener');
+        }
+
+        function copyGeneratedLink() {
+            const urlField = document.getElementById('generatedShareUrl');
+            const temp = document.createElement('textarea');
+            temp.value = urlField.value;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            temp.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Ссылка скопирована! Отправьте её в мессенджер ❤️', '💌');
+            } catch (e) {
+                showToast('Выделите и скопируйте ссылку вручную', 'ℹ️');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function openRecipientPreview() {
+            stopCreatorAudioPreview();
+            syncConfigFromInputs();
+            const recName = surpriseConfig.to || 'Мадина';
+            surpriseConfig.finalPhrase = surpriseConfig.finalPhrase || `Я люблю тебя, ${recName}`;
+            launchRecipientExperience(true);
+        }
+
+        // =====================================================================
+        // 4. RECIPIENT 4-STAGE EXPERIENCE (WITH OPTIONAL USER MUSIC)
+        // =====================================================================
+        function launchRecipientExperience(fromPreview) {
+            isPreviewSession = fromPreview;
+            noButtonClickCount = 0;
+            isEnvelopeOpened = false;
+
+            const player = document.getElementById('surpriseAudioPlayer');
+            player.pause();
+            player.currentTime = 0;
+
+            const hasAudio = Boolean(getResolvedAudioSource());
+            const musicCtrl = document.getElementById('recipientMusicControl');
+            if (hasAudio) {
+                musicCtrl.classList.remove('hidden');
+                updateMusicControlButton(false);
+            } else {
+                musicCtrl.classList.add('hidden');
+            }
+
+            const recName = surpriseConfig.to;
+            const sndName = surpriseConfig.from;
+
+            // Populate Stage 1: Secret Lock
+            document.getElementById('recNameStage1').textContent = recName;
+            document.getElementById('recQuestionDisplay').textContent = surpriseConfig.question;
+            const lockInput = document.getElementById('recLockAnswerInput');
+            lockInput.value = '';
+            if (surpriseConfig.lockMode === 'pin') {
+                lockInput.placeholder = '••••';
+                lockInput.inputMode = 'numeric';
+                lockInput.maxLength = 4;
+            } else {
+                lockInput.placeholder = 'Введи ответ...';
+                lockInput.inputMode = 'text';
+                lockInput.maxLength = 40;
+            }
+            document.getElementById('recLockErrorText').classList.add('hidden');
+
+            const hintSection = document.getElementById('recHintSection');
+            const hintText = document.getElementById('recHintText');
+            hintText.classList.add('hidden');
+            if (surpriseConfig.hint) {
+                hintSection.classList.remove('hidden');
+                hintText.textContent = `Подсказка: ${surpriseConfig.hint}`;
+            } else {
+                hintSection.classList.add('hidden');
+            }
+
+            // Populate Stage 2: "Ты меня любишь?"
+            document.getElementById('recNameStage2').textContent = recName;
+            document.getElementById('recLoveSubcaption').textContent = 'Выбери ответ, чтобы открыть конверт';
+            const yesBtn = document.getElementById('recYesButton');
+            yesBtn.style.fontSize = '16px';
+            yesBtn.style.padding = '13px 34px';
+            const noBtn = document.getElementById('recNoButton');
+            noBtn.textContent = 'Нет';
+            noBtn.style.transform = 'scale(1)';
+
+            // Populate Stage 3: 3D Envelope
+            document.getElementById('envCardName').textContent = recName;
+            document.getElementById('envRecipientBadge').textContent = recName;
+            document.getElementById('vintageEnvelope3D').classList.remove('is-open');
+            document.getElementById('recEnvelopeHint').textContent = 'Нажми на сургучную печать, чтобы открыть конверт';
+
+            // Populate Stage 4A: Extended Multi-Paragraph Letter & Postcard
+            document.getElementById('recLetterGreetingName').textContent = recName;
+            renderFormattedLetterParagraphs(surpriseConfig.letter);
+            document.getElementById('recLetterSignature').textContent = `Твой ${sndName}`;
+
+            // Calculate Relationship Days if date provided
+            const daysBadgeWrap = document.getElementById('recTogetherBadgeWrapper');
+            if (surpriseConfig.date) {
+                const start = new Date(surpriseConfig.date);
+                const now = new Date();
+                const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+                if (!isNaN(diffDays) && diffDays >= 0) {
+                    daysBadgeWrap.classList.remove('hidden');
+                    document.getElementById('recTogetherBadge').textContent =
+                        `Мы вместе уже ${diffDays} ${pluralizeDays(diffDays)} ♥`;
+                } else {
+                    daysBadgeWrap.classList.add('hidden');
+                }
+            } else {
+                daysBadgeWrap.classList.add('hidden');
+            }
+
+            // Populate Stage 4B: Final Phrase
+            document.getElementById('recFinalBigPhrase').textContent =
+                surpriseConfig.finalPhrase || `Я люблю тебя, ${recName}`;
+            document.getElementById('recFinalFromSub').textContent = `От всего сердца · ${sndName}`;
+
+            // Switch Views
+            document.getElementById('creatorWizardView').classList.add('hidden');
+            document.getElementById('recipientExperienceView').classList.remove('hidden');
+
+            const previewBar = document.getElementById('previewTopBar');
+            if (isPreviewSession) {
+                previewBar.classList.remove('hidden');
+                previewBar.classList.add('flex');
+            } else {
+                previewBar.classList.add('hidden');
+                previewBar.classList.remove('flex');
+            }
+
+            showRecipientStage(1);
+        }
+
+        function renderFormattedLetterParagraphs(rawText) {
+            const container = document.getElementById('recLetterMessageBody');
+            container.innerHTML = '';
+            const paragraphs = rawText
+                .split(/\n+/)
+                .map(p => p.trim())
+                .filter(Boolean);
+
+            const list = paragraphs.length ? paragraphs : [rawText];
+            list.forEach((text, idx) => {
+                const p = document.createElement('p');
+                p.className = 'letter-paragraph-item';
+                p.style.animationDelay = `${Math.min(idx * 0.14, 0.8)}s`;
+                p.textContent = text;
+                container.appendChild(p);
+            });
+        }
+
+        function startSelectedMusicIfAny() {
+            const src = getResolvedAudioSource();
+            if (!src) return;
+            const player = document.getElementById('surpriseAudioPlayer');
+            if (player.src !== src) {
+                player.src = src;
+            }
+            player.play().then(() => {
+                updateMusicControlButton(true);
+            }).catch(() => {
+                updateMusicControlButton(false);
+            });
+        }
+
+        function toggleRecipientMusic() {
+            const player = document.getElementById('surpriseAudioPlayer');
+            const src = getResolvedAudioSource();
+            if (!src) return;
+            if (!player.src || player.src !== src) player.src = src;
+
+            if (player.paused) {
+                player.play().then(() => updateMusicControlButton(true)).catch(() => {});
+            } else {
+                player.pause();
+                updateMusicControlButton(false);
+            }
+        }
+
+        function updateMusicControlButton(isPlaying) {
+            const icon = document.getElementById('recipientMusicIcon');
+            const label = document.getElementById('recipientMusicLabel');
+            if (icon) icon.textContent = isPlaying ? '⏸' : '▶';
+            if (label) label.textContent = isPlaying ? 'Пауза' : 'Музыка';
+        }
+
+        function showRecipientStage(stageNum) {
+            document.getElementById('recStage1Lock').classList.toggle('hidden', stageNum !== 1);
+            document.getElementById('recStage2Love').classList.toggle('hidden', stageNum !== 2);
+            document.getElementById('recStage3Envelope').classList.toggle('hidden', stageNum !== 3);
+            document.getElementById('recStage4Letter').classList.toggle('hidden', stageNum !== 4);
+            document.getElementById('recStage4Final').classList.toggle('hidden', stageNum !== 5);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function exitRecipientPreview() {
+            const player = document.getElementById('surpriseAudioPlayer');
+            player.pause();
+            document.getElementById('recipientMusicControl').classList.add('hidden');
+            document.getElementById('recipientExperienceView').classList.add('hidden');
+            document.getElementById('creatorWizardView').classList.remove('hidden');
+            goToWizardStep(5);
+        }
+
+        // Stage 1 Verification
+        function normalizeAnswer(str) {
+            return str
+                .toLowerCase()
+                .replace(/ё/g, 'е')
+                .replace(/[.,!?«»"'\s-]+/g, '')
+                .trim();
+        }
+
+        function verifyRecipientLock(e) {
+            e.preventDefault();
+            const userVal = normalizeAnswer(document.getElementById('recLockAnswerInput').value);
+            const expectedVal = normalizeAnswer(surpriseConfig.answer);
+
+            if (userVal && userVal === expectedVal) {
+                showRecipientStage(2);
+            } else {
+                const card = document.getElementById('recLockCard');
+                card.classList.remove('animate-shake-gentle');
+                void card.offsetWidth;
+                card.classList.add('animate-shake-gentle');
+                document.getElementById('recLockErrorText').classList.remove('hidden');
+            }
+        }
+
+        function toggleRecipientHint() {
+            document.getElementById('recHintText').classList.toggle('hidden');
+        }
+
+        // Stage 2: "Ты меня любишь?" Growing Yes Button
+        function handleRecipientNo() {
+            noButtonClickCount++;
+
+            const yesBtn = document.getElementById('recYesButton');
+            const noBtn = document.getElementById('recNoButton');
+            const caption = document.getElementById('recLoveSubcaption');
+
+            const nextFont = Math.min(16 + noButtonClickCount * 10, 84);
+            const nextPadY = Math.min(13 + noButtonClickCount * 7, 54);
+            const nextPadX = Math.min(34 + noButtonClickCount * 16, 118);
+
+            yesBtn.style.fontSize = `${nextFont}px`;
+            yesBtn.style.padding = `${nextPadY}px ${nextPadX}px`;
+
+            const phraseIdx = Math.min(noButtonClickCount - 1, NO_BUTTON_PHRASES.length - 1);
+            noBtn.textContent = NO_BUTTON_PHRASES[phraseIdx];
+            const shrinkScale = Math.max(1 - noButtonClickCount * 0.05, 0.72);
+            noBtn.style.transform = `scale(${shrinkScale})`;
+
+            caption.textContent = 'Смотри, какая большая кнопка «Да ❤️» стала!';
+        }
+
+        function handleRecipientYes() {
+            startSelectedMusicIfAny();
+            showRecipientStage(3);
+        }
+
+        // Stage 3: 3D Envelope Opening
+        function openVintageEnvelope3D() {
+            if (isEnvelopeOpened) return;
+            isEnvelopeOpened = true;
+            startSelectedMusicIfAny();
+
+            document.getElementById('vintageEnvelope3D').classList.add('is-open');
+            document.getElementById('recEnvelopeHint').textContent = 'Открываем письмо...';
+
+            setTimeout(() => {
+                showRecipientStage(4);
+            }, 1300);
+        }
+
+        // Stage 4B: Final Phrase + Burgundy & Rose-Gold Heart Fountain
+        function revealFinalHeartSalute() {
+            showRecipientStage(5);
+            triggerHeartSalute();
+        }
+
+        function pluralizeDays(n) {
+            const mod10 = n % 10;
+            const mod100 = n % 100;
+            if (mod10 === 1 && mod100 !== 11) return 'день';
+            if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'дня';
+            return 'дней';
+        }
+
+        // =====================================================================
+        // 5. CANVAS HEART FOUNTAIN / SALUTE
+        // =====================================================================
+        const heartCanvas = document.getElementById('heartSaluteCanvas');
+        const hCtx = heartCanvas.getContext('2d');
+        let heartParticles = [];
+        let heartAnimFrame = null;
+
+        const HEART_COLORS = ['#5E1224', '#8F213B', '#B55D71', '#C88A7B', '#D4A373', '#3A0814'];
+
+        function resizeHeartCanvas() {
+            heartCanvas.width = window.innerWidth;
+            heartCanvas.height = window.innerHeight;
+        }
+
+        function drawCanvasHeart(ctx, x, y, size, color, alpha, rotation) {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, alpha);
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.fillStyle = color;
+
+            const s = size / 2;
+            ctx.beginPath();
+            ctx.moveTo(0, s * 0.4);
+            ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.6, s * 0.6, 0, s * 1.5);
+            ctx.bezierCurveTo(s * 1.6, s * 0.6, s, -s * 0.5, 0, s * 0.4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function spawnHeartFountain(originX, originY, count) {
+            for (let i = 0; i < count; i++) {
+                const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.35;
+                const speed = Math.random() * 8 + 4.5;
+                heartParticles.push({
+                    x: originX,
+                    y: originY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: Math.random() * 14 + 9,
+                    color: HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)],
+                    alpha: 1,
+                    decay: Math.random() * 0.008 + 0.007,
+                    gravity: 0.14,
+                    rot: (Math.random() - 0.5) * 0.6,
+                    rotSpeed: (Math.random() - 0.5) * 0.05
+                });
+            }
+            if (!heartAnimFrame) animateHearts();
+        }
+
+        function triggerHeartSalute() {
+            const w = heartCanvas.width;
+            const h = heartCanvas.height;
+            spawnHeartFountain(w * 0.5, h * 0.78, 55);
+            setTimeout(() => spawnHeartFountain(w * 0.28, h * 0.72, 35), 220);
+            setTimeout(() => spawnHeartFountain(w * 0.72, h * 0.72, 35), 420);
+        }
+
+        function animateHearts() {
+            hCtx.clearRect(0, 0, heartCanvas.width, heartCanvas.height);
+
+            for (let i = heartParticles.length - 1; i >= 0; i--) {
+                const p = heartParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += p.gravity;
+                p.rot += p.rotSpeed;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0 || p.y > heartCanvas.height + 40) {
+                    heartParticles.splice(i, 1);
+                    continue;
+                }
+
+                drawCanvasHeart(hCtx, p.x, p.y, p.size, p.color, p.alpha, p.rot);
+            }
+
+            if (heartParticles.length > 0) {
+                heartAnimFrame = requestAnimationFrame(animateHearts);
+            } else {
+                heartAnimFrame = null;
+            }
+        }
+
+        // =====================================================================
+        // 6. TOAST HELPER
+        // =====================================================================
+        let toastTimer = null;
+        function showToast(message, icon = '❤️') {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastText').textContent = message;
+            document.getElementById('toastIcon').textContent = icon;
+
+            box.classList.remove('-translate-y-24', 'opacity-0');
+            box.classList.add('translate-y-0', 'opacity-100');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('translate-y-0', 'opacity-100');
+                box.classList.add('-translate-y-24', 'opacity-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
